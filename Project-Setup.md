@@ -4,22 +4,28 @@ Ensure that Postgres Server is running.
 I'm using the Postgres Mac App, from postgresapp.com.
 
 Open a Terminal where the Postgre utils are added to the $PATH and execute the following to create the database:
+
     createdb -h localhost -p 5432 -U postgres pokemonteams
+
 This will set the Database User to `postgres` and leave the Password blank.
 
-To verify the database, use the following commands:
+To verify the database, use the following commands to connect to the database:
+
     psql pokemonteams postgres
-to connect to the database.
+
 Use `\dt` to view the Database Tables (after the intial run). And query with the following:
+
     select * from pokemon;
 
-The `spring.jpa.hibernate.ddl-auto=create` property (`resources/application.properties`) can be changed to `create-drop` to delete the database after running. This can be useful in development.
+The `spring.jpa.hibernate.ddl-auto=create` property (in `resources/application.properties`) can be changed to `create-drop` to delete the database after running. This can be useful in development.
 
 
 ## Database_URL
-This app uses the `DATABASE_URL` to connect to the database. This is a requirement for it to be deployed to Heroku.
+This app uses the `DATABASE_URL` to connect to the database. This is a requirement for it to be deployed to Heroku.  
 To run this app locally, the `DatabaseConfiguration.java` class uses a default `DATABASE_URL` of
+
     postgres://postgres:@localhost:5432/pokemonteams
+
 You can also use the Environmental Variables in your IDE, or set them in the CLI if using that way to Build, Test and Run.
 * Locally on the CLI: Run `./setEnvironmentVariables.sh`
 * In the IDE: Set the Run Configurations Environmental Variables.
@@ -41,5 +47,6 @@ I'm on a Mac, and it won't let me install `phantomjs` to `/usr/bin`, so I have a
 
 ## Heroku BuildPack
 To add the Heroku BuildPack for PhantomJS, use the following:
+
     $ heroku buildpacks:add https://github.com/stomita/heroku-buildpack-phantomjs
     $ git push heroku master
