@@ -29,7 +29,7 @@ To run this app locally, the `DatabaseConfiguration.java` class uses a default `
     postgres://postgres:@localhost:5432/pokemonteams
 
 You can also use the Environmental Variables in your IDE, or set them in the CLI if using that way to Build, Test and Run.
-* Mac: Locally on the CLI: Run `./setEnvironmentVariables.sh`
+* Mac: Locally on the CLI: Run `source setEnvironmentVariables.sh`
 * Windows: Locally on the CLI: Run `setEnvironmentVariables.bat`, this will set the URL to include the `postgres` password.
 * In the IDE: Set the Run Configurations Environmental Variables.
 
