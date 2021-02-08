@@ -1,9 +1,11 @@
 # Database Setup
 ## Local PostgreSQL Setup
 Ensure that Postgres Server is running.
-I'm using the Postgres Mac App, from postgresapp.com.
+I'm using the Postgres Mac App, from postgresapp.com. On Windows, check the System Services.  
 
-Open a Terminal where the Postgre utils are added to the $PATH and execute the following to create the database:
+NOTE: On Windows, you cannot set the `postgres` user to have a blank password, so for this project I used the password `postgres`. On Mac, you can have a blank password for the `postgres` user.  
+
+Open a Terminal/CMD Window where the Postgre utils are added to the $PATH and execute the following to create the database:
 
     createdb -h localhost -p 5432 -U postgres pokemonteams
 
@@ -17,7 +19,7 @@ Use `\dt` to view the Database Tables (after the intial run). And query with the
 
     select * from pokemon;
 
-The `spring.jpa.hibernate.ddl-auto=create` property (in `resources/application.properties`) can be changed to `create-drop` to delete the database after running. This can be useful in development.
+The `spring.jpa.hibernate.ddl-auto=create` property (in `resources/application.properties`) can be changed to `create-drop` to delete the database after running. Or `update`. This can be useful in development.
 
 
 ## Database_URL
@@ -27,7 +29,8 @@ To run this app locally, the `DatabaseConfiguration.java` class uses a default `
     postgres://postgres:@localhost:5432/pokemonteams
 
 You can also use the Environmental Variables in your IDE, or set them in the CLI if using that way to Build, Test and Run.
-* Locally on the CLI: Run `./setEnvironmentVariables.sh`
+* Mac: Locally on the CLI: Run `./setEnvironmentVariables.sh`
+* Windows: Locally on the CLI: Run `setEnvironmentVariables.bat`, this will set the URL to include the `postgres` password.
 * In the IDE: Set the Run Configurations Environmental Variables.
 
 ***
